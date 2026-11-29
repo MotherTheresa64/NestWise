@@ -73,7 +73,9 @@ export function ErrorMessage({ message }: { message?: string | null }) {
 }
 export function Segmented({label,value,options,onChange}:{label:string;value:string;options:{value:string;label:string}[];onChange:(value:string)=>void}) {
   const c=usePalette();
-  return <View accessibilityLabel={label} style={{flexDirection:'row',padding:5,gap:3,backgroundColor:c.soft,borderRadius:17}}>{options.map(option=><Pressable key={option.value} accessibilityRole="radio" accessibilityLabel={option.label} accessibilityState={{checked:value===option.value}} aria-checked={value===option.value} onPress={()=>onChange(option.value)} style={({pressed})=>({flex:1,minHeight:48,alignItems:'center',justifyContent:'center',borderRadius:12,backgroundColor:value===option.value?c.primary:'transparent',opacity:pressed?0.7:1})}><Text style={{fontSize:15,fontWeight:'600',color:value===option.value?c.primaryText:c.text}}>{option.label}</Text></Pressable>)}</View>;
+  // Four labels share a 320px phone; a smaller size keeps "Summary" off the pill edges.
+  const narrow=useWindowDimensions().width<360;
+  return <View accessibilityLabel={label} style={{flexDirection:'row',padding:5,gap:3,backgroundColor:c.soft,borderRadius:17}}>{options.map(option=><Pressable key={option.value} accessibilityRole="radio" accessibilityLabel={option.label} accessibilityState={{checked:value===option.value}} aria-checked={value===option.value} onPress={()=>onChange(option.value)} style={({pressed})=>({flex:1,minHeight:48,alignItems:'center',justifyContent:'center',borderRadius:12,backgroundColor:value===option.value?c.primary:'transparent',opacity:pressed?0.7:1})}><Text numberOfLines={1} style={{fontSize:narrow?13:15,fontWeight:'600',color:value===option.value?c.primaryText:c.text}}>{option.label}</Text></Pressable>)}</View>;
 }
 export function Notice({ children }: { children: ReactNode }) {
   return <Card tone="sage" style={{ padding: 15 }}><Label>{children}</Label></Card>;
